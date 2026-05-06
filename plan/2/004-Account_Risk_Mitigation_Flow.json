@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "id": 5,
+  "order": 4,
+  "metadataType": "Flow",
+  "operation": "create",
+  "componentName": "Account_Risk_Mitigation_Flow",
+  "objectName": "Case",
+  "status": "deployed",
+  "definition": {
+    "label": "Account Risk Mitigation Flow",
+    "loops": [
+      {
+        "name": "Loop_Check_Ultra_High_Value",
+        "label": "Loop Check Ultra High Value",
+        "locationX": 176,
+        "locationY": 950,
+        "iterationOrder": "Asc",
+        "nextValueConnector": {
+          "targetReference": "Check_Opp_Amount"
+        },
+        "collectionReference": "highValueOpps",
+        "noMoreValuesConnector": {
+          "targetReference": "Update_Account_Risk_Status"
+        },
+        "assignNextValueToReference": "currentOpp"
+      }
+    ],
+    "start": {
+      "object": "Case",
+      "filters": [
+        {
+          "field": "Status",
+          "value": {
+            "stringValue": "Escalated"
+          },
+          "operator": "EqualTo"
+        },
+        {
+          "field": "AccountId",
+          "value": {
+            "booleanValue": false
+          },
+          "operator": "IsNull"
+        }
+      ],
+      "connector": {
+        "targetReference": "Get_Parent_Account"
+      },
+      "locationX": 50,
+      "locationY": 0,
+      "filterLogic": "and",
+      "triggerType": "RecordAfterSave",
+      "recordTriggerType": "CreateAndUpdate"
+    },
+    "status": "Draft",
+    "formulas": [
+      {
+        "name": "NinetyDaysAgo",
+        "dataType": "Date",
+        "expression": "TODAY() - 90"
+      },
+      {
+        "name": "TomorrowDate",
+        "dataType": "Date",
+        "expression": "TODAY() + 1"
+      }
+    ],
+    "decisions": [
+      {
+        "name": "Check_Account_Risk_Criteria",
+        "label": "Check Account Risk Criteria",
+        "rules": [
+          {
+            "name": "Account_At_Risk",
+            "label": "Account Meets At-Risk Criteria",
+            "connector": {
+              "targetReference": "Get_High_Value_Opportunities"
+            },
+            "conditions": [
+              {
+                "operator": "LessThan",
+                "rightValue": {
+                  "numberValue": 40
+                },
+                "leftValueReference": "parentAccount.Health_Score__c"
+              },
+              {
+                "operator": "LessThan",
+                "rightValue": {
+                  "elementReference": "NinetyDaysAgo"
+                },
+                "leftValueReference": "parentAccount.Last_Executive_Review__c"
+              }
+            ],
+            "conditionLogic": "1 AND 2"
+          }
+        ],
+        "locationX": 176,
+        "locationY": 350,
+        "defaultConnectorLabel": "Not At Risk"
+      },
+      {
+        "name": "Check_Opportunities_Found",
+        "label": "Check If High Value Opportunities Found",
+        "rules": [
+          {
+            "name": "Has_High_Value_Opps",
+            "label": "Has High Value Opportunities",
+            "connector": {
+              "targetReference": "Loop_Check_Ultra_High_Value"
+            },
+            "conditions": [
+              {
+                "operator": "IsNull",
+                "rightValue": {
+                  "booleanValue": false
+                },
+                "leftValueReference": "highValueOpps"
+              }
+            ],
+            "conditionLogic": "and"
+          }
+        ],
+        "locationX": 176,
+        "locationY": 750,
+        "defaultConnectorLabel": "No High Value Opportunities"
+      },
+      {
+        "name": "Decision_Ultra_High_Value",
+        "label": "Check If Ultra High Value",
+        "rules": [
+          {
+            "name": "Is_Ultra_High_Value",
+            "label": "Opportunity > $100K",
+            "connector": {
+              "targetReference": "Set_Ultra_High_Flag"
+            },
+            "conditions": [
+              {
+                "operator": "GreaterThan",
+                "rightValue": {
+                  "numberValue": 100000
+                },
+                "leftValueReference": "currentOpp.Amount"
+              }
+            ],
+            "conditionLogic": "and"
+          }
+        ],
+        "locationX": 176,
+        "locationY": 1350,
+        "defaultConnector": {
+          "targetReference": "Loop_Check_Ultra_High_Value"
+        },
+        "defaultConnectorLabel": "Continue Loop"
+      },
+      {
+        "name": "Check_Manager_Notification",
+        "label": "Check If Manager Notification Needed",
+        "rules": [
+          {
+            "name": "Notify_Manager",
+            "label": "Ultra High Value - Notify Manager",
+            "connector": {
+              "targetReference": "Send_Manager_Email"
+            },
+            "conditions": [
+              {
+                "operator": "EqualTo",
+                "rightValue": {
+                  "booleanValue": true
+                },
+                "leftValueReference": "hasUltraHighValueOpp"
+              }
+            ],
+            "conditionLogic": "and"
+          }
+        ],
+        "locationX": 176,
+        "locationY": 2050,
+        "defaultConnectorLabel": "No Manager Notification Needed"
+      }
+    ],
+    "runInMode": "DefaultMode",
+    "variables": [
+      {
+        "name": "parentAccount",
+        "isInput": false,
+        "dataType": "SObject",
+        "isOutput": false,
+        "objectType": "Account",
+        "isCollection": false
+      },
+      {
+        "name": "highValueOpps",
+        "isInput": false,
+        "dataType": "SObject",
+        "isOutput": false,
+        "objectType": "Opportunity",
+        "isCollection": true
+      },
+      {
+        "name": "hasUltraHighValueOpp",
+        "value": {
+          "booleanValue": false
+        },
+        "isInput": false,
+        "dataType": "Boolean",
+        "isOutput": false
+      },
+      {
+        "name": "currentOpp",
+        "isInput": false,
+        "dataType": "SObject",
+        "isOutput": false,
+        "objectType": "Opportunity",
+        "isCollection": false
+      }
+    ],
+    "apiVersion": 66,
+    "actionCalls": [
+      {
+        "name": "Send_Manager_Email",
+        "label": "Send Manager Email Notification",
+        "locationX": 176,
+        "locationY": 2250,
+        "actionName": "emailSimple",
+        "actionType": "emailSimple",
+        "inputParameters": [
+          {
+            "name": "emailAddresses",
+            "value": {
+              "stringValue": "admin@example.com"
+            }
+          },
+          {
+            "name": "emailSubject",
+            "value": {
+              "stringValue": "URGENT: High-Risk Account with 100K+ Opportunity"
+            }
+          },
+          {
+            "name": "emailBody",
+            "value": {
+              "stringValue": "A high-risk account has been identified with opportunities exceeding $100,000. Account requires immediate executive intervention due to escalated case and poor health indicators."
+            }
+          }
+        ]
+      }
+    ],
+    "assignments": [
+      {
+        "name": "Check_Opp_Amount",
+        "label": "Check Opportunity Amount",
+        "connector": {
+          "targetReference": "Decision_Ultra_High_Value"
+        },
+        "locationX": 176,
+        "locationY": 1150,
+        "assignmentItems": [
+          {
+            "value": {
+              "elementReference": "currentOpp.Amount"
+            },
+            "operator": "Assign",
+            "assignToReference": "hasUltraHighValueOpp"
+          }
+        ]
+      },
+      {
+        "name": "Set_Ultra_High_Flag",
+        "label": "Set Ultra High Value Flag",
+        "connector": {
+          "targetReference": "Loop_Check_Ultra_High_Value"
+        },
+        "locationX": 50,
+        "locationY": 1450,
+        "assignmentItems": [
+          {
+            "value": {
+              "booleanValue": true
+            },
+            "operator": "Assign",
+            "assignToReference": "hasUltraHighValueOpp"
+          }
+        ]
+      }
+    ],
+    "description": "Automatically flags high-risk accounts and notifies executives when escalated cases occur",
+    "processType": "AutoLaunchedFlow",
+    "recordCreates": [
+      {
+        "name": "Create_Critical_Task",
+        "label": "Create Critical Intervention Task",
+        "object": "Task",
+        "connector": {
+          "targetReference": "Check_Manager_Notification"
+        },
+        "locationX": 176,
+        "locationY": 1850,
+        "inputAssignments": [
+          {
+            "field": "Subject",
+            "value": {
+              "stringValue": "CRITICAL: High-Value Account Risk Intervention Required"
+            }
+          },
+          {
+            "field": "ActivityDate",
+            "value": {
+              "elementReference": "TomorrowDate"
+            }
+          },
+          {
+            "field": "WhatId",
+            "value": {
+              "elementReference": "parentAccount.Id"
+            }
+          },
+          {
+            "field": "OwnerId",
+            "value": {
+              "elementReference": "parentAccount.OwnerId"
+            }
+          },
+          {
+            "field": "Priority",
+            "value": {
+              "stringValue": "High"
+            }
+          },
+          {
+            "field": "Status",
+            "value": {
+              "stringValue": "Not Started"
+            }
+          },
+          {
+            "field": "Description",
+            "value": {
+              "stringValue": "Account flagged as at-risk due to: escalated case, health score < 40, and high-value opportunities in negotiation. Immediate executive intervention required."
+            }
+          }
+        ]
+      }
+    ],
+    "recordLookups": [
+      {
+        "name": "Get_Parent_Account",
+        "label": "Get Parent Account",
+        "object": "Account",
+        "filters": [
+          {
+            "field": "Id",
+            "value": {
+              "elementReference": "$Record.AccountId"
+            },
+            "operator": "EqualTo"
+          }
+        ],
+        "connector": {
+          "targetReference": "Check_Account_Risk_Criteria"
+        },
+        "locationX": 176,
+        "locationY": 158,
+        "filterLogic": "and",
+        "queriedFields": [
+          "Id",
+          "Name",
+          "OwnerId",
+          "Health_Score__c",
+          "Last_Executive_Review__c"
+        ],
+        "outputReference": "parentAccount",
+        "getFirstRecordOnly": true
+      },
+      {
+        "name": "Get_High_Value_Opportunities",
+        "label": "Get High Value Opportunities",
+        "object": "Opportunity",
+        "filters": [
+          {
+            "field": "AccountId",
+            "value": {
+              "elementReference": "parentAccount.Id"
+            },
+            "operator": "EqualTo"
+          },
+          {
+            "field": "StageName",
+            "value": {
+              "stringValue": "Negotiation/Review"
+            },
+            "operator": "EqualTo"
+          },
+          {
+            "field": "StageName",
+            "value": {
+              "stringValue": "Proposal/Price Quote"
+            },
+            "operator": "EqualTo"
+          },
+          {
+            "field": "Amount",
+            "value": {
+              "numberValue": 50000
+            },
+            "operator": "GreaterThan"
+          }
+        ],
+        "connector": {
+          "targetReference": "Check_Opportunities_Found"
+        },
+        "locationX": 176,
+        "locationY": 550,
+        "filterLogic": "1 AND (2 OR 3) AND 4",
+        "queriedFields": [
+          "Id",
+          "Name",
+          "Amount",
+          "StageName"
+        ],
+        "outputReference": "highValueOpps",
+        "getFirstRecordOnly": false
+      }
+    ],
+    "recordUpdates": [
+      {
+        "name": "Update_Account_Risk_Status",
+        "label": "Update Account Risk Status",
+        "object": "Account",
+        "filters": [
+          {
+            "field": "Id",
+            "value": {
+              "elementReference": "parentAccount.Id"
+            },
+            "operator": "EqualTo"
+          }
+        ],
+        "connector": {
+          "targetReference": "Create_Critical_Task"
+        },
+        "locationX": 176,
+        "locationY": 1650,
+        "filterLogic": "and",
+        "inputAssignments": [
+          {
+            "field": "Risk_Status__c",
+            "value": {
+              "stringValue": "High_At_Risk"
+            }
+          }
+        ]
+      }
+    ],
+    "interviewLabel": "Account Risk Mitigation Flow {!$Flow.CurrentDateTime}"
+  }
+}

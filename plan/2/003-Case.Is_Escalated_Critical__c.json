@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": 4,
+  "order": 3,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Case.Is_Escalated_Critical__c",
+  "objectName": "Case",
+  "status": "deployed",
+  "definition": {
+    "type": "Checkbox",
+    "label": "Is Escalated Critical",
+    "description": "Indicates if a case is both high priority and escalated status",
+    "defaultValue": false
+  }
+}

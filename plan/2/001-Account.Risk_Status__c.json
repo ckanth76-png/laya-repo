@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": 2,
+  "order": 1,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Account.Risk_Status__c",
+  "objectName": "Account",
+  "status": "deployed",
+  "definition": {
+    "type": "Picklist",
+    "label": "Risk Status",
+    "valueSet": {
+      "valueSetDefinition": {
+        "value": [
+          {
+            "label": "Low",
+            "default": true,
+            "fullName": "Low"
+          },
+          {
+            "label": "Medium",
+            "default": false,
+            "fullName": "Medium"
+          },
+          {
+            "label": "High (At Risk)",
+            "default": false,
+            "fullName": "High_At_Risk"
+          }
+        ],
+        "sorted": false
+      }
+    },
+    "description": "Tracks account risk level based on health indicators and escalation patterns"
+  }
+}

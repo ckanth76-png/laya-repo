@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "planId": 2,
+  "title": "Automated Account Risk Mitigation System",
+  "description": "Creates custom fields for risk tracking and implements a record-triggered flow that automatically flags high-risk accounts and notifies executives when escalated cases occur on accounts with poor health scores and high-value opportunities.",
+  "status": "deployed",
+  "steps": [
+    {
+      "id": 2,
+      "order": 1,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Account.Risk_Status__c",
+      "objectName": "Account",
+      "status": "deployed"
+    },
+    {
+      "id": 3,
+      "order": 2,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Account.Last_Executive_Review__c",
+      "objectName": "Account",
+      "status": "deployed"
+    },
+    {
+      "id": 4,
+      "order": 3,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Case.Is_Escalated_Critical__c",
+      "objectName": "Case",
+      "status": "deployed"
+    },
+    {
+      "id": 5,
+      "order": 4,
+      "metadataType": "Flow",
+      "operation": "create",
+      "componentName": "Account_Risk_Mitigation_Flow",
+      "objectName": "Case",
+      "status": "deployed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <type>Checkbox</type>
+    <label>Is Escalated Critical</label>
+    <description>Indicates if a case is both high priority and escalated status</description>
+    <defaultValue>false</defaultValue>
+</CustomField>

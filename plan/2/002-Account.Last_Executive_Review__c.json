@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": 3,
+  "order": 2,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Account.Last_Executive_Review__c",
+  "objectName": "Account",
+  "status": "deployed",
+  "definition": {
+    "type": "Date",
+    "label": "Last Executive Review",
+    "description": "Date of the last director-level meeting or executive review for this account"
+  }
+}
