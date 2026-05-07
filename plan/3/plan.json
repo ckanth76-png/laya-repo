@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "planId": 3,
+  "title": "Automated Opportunity Discount Approval & Alerting System",
+  "description": "Implements a comprehensive discount approval workflow that calculates risk scores using complex Apex logic, routes high-risk discounts for formal approval, auto-approves low-risk discounts, and notifies opportunity owners via Chatter posts. The system handles bulk updates efficiently and integrates regional threshold logic.",
+  "status": "approved",
+  "steps": [
+    {
+      "id": 6,
+      "order": 1,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Opportunity.Discount_Percentage__c",
+      "objectName": "Opportunity",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "order": 2,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Opportunity.Discount_Approved__c",
+      "objectName": "Opportunity",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "order": 3,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Opportunity.Risk_Score__c",
+      "objectName": "Opportunity",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "order": 4,
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "Opportunity.Required_Approver_Id__c",
+      "objectName": "Opportunity",
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "order": 5,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "DiscountApprovalHandler",
+      "objectName": null,
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "order": 6,
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "DiscountApprovalHandler_Test",
+      "objectName": null,
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "order": 7,
+      "metadataType": "Flow",
+      "operation": "create",
+      "componentName": "Opportunity_Discount_Approval_Automation",
+      "objectName": null,
+      "status": "pending"
+    }
+  ]
+}

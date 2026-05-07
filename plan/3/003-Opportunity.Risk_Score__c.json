@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": 8,
+  "order": 3,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Opportunity.Risk_Score__c",
+  "objectName": "Opportunity",
+  "status": "pending",
+  "definition": {
+    "type": "Text",
+    "label": "Risk Score",
+    "length": 50,
+    "description": "Risk assessment result calculated by Apex (High Risk, Medium Risk, Low Risk)",
+    "metadataType": "CustomField",
+    "componentName": "Opportunity.Risk_Score__c"
+  }
+}

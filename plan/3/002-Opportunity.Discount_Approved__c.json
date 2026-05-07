@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": 7,
+  "order": 2,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Opportunity.Discount_Approved__c",
+  "objectName": "Opportunity",
+  "status": "pending",
+  "definition": {
+    "type": "Checkbox",
+    "label": "Discount Approved",
+    "operation": "create",
+    "description": "Indicates whether the discount has been approved either automatically or through formal approval process",
+    "defaultValue": false,
+    "metadataType": "CustomField",
+    "componentName": "Opportunity.Discount_Approved__c"
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <type>Percent</type>
+    <label>Discount Percentage</label>
+    <scale>2</scale>
+    <precision>5</precision>
+    <description>Stores the percentage discount being requested on the deal</description>
+    <inlineHelpText>Enter the percentage discount being requested on this deal (e.g., 15.50 for 15.5%)</inlineHelpText>
+</CustomField>

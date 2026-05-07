@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <type>Checkbox</type>
+    <label>Discount Approved</label>
+    <operation>create</operation>
+    <description>Indicates whether the discount has been approved either automatically or through formal approval process</description>
+    <defaultValue>false</defaultValue>
+    <metadataType>CustomField</metadataType>
+    <componentName>Opportunity.Discount_Approved__c</componentName>
+</CustomField>

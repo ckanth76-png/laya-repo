@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": 9,
+  "order": 4,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Opportunity.Required_Approver_Id__c",
+  "objectName": "Opportunity",
+  "status": "pending",
+  "definition": {
+    "type": "Text",
+    "label": "Required Approver ID",
+    "length": 18,
+    "description": "Stores the Salesforce User ID of the regional executive who should approve high-risk discounts, populated by the Apex class"
+  }
+}

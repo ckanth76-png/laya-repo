@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": 12,
+  "order": 7,
+  "metadataType": "Flow",
+  "operation": "create",
+  "componentName": "Opportunity_Discount_Approval_Automation",
+  "objectName": null,
+  "status": "pending",
+  "definition": {
+    "label": "Opportunity Discount Approval Automation",
+    "start": {
+      "object": "Opportunity",
+      "filters": [
+        {
+          "field": "StageName",
+          "value": {
+            "stringValue": "Negotiation/Review"
+          },
+          "operator": "EqualTo"
+        },
+        {
+          "field": "Discount_Percentage__c",
+          "value": {
+            "numberValue": 0
+          },
+          "operator": "GreaterThan"
+        }
+      ],
+      "connector": {
+        "targetReference": "Call_Discount_Handler"
+      },
+      "locationX": 50,
+      "locationY": 0,
+      "filterLogic": "and",
+      "triggerType": "RecordAfterSave",
+      "recordTriggerType": "Update"
+    },
+    "status": "Draft",
+    "decisions": [
+      {
+        "name": "Check_Risk_Level",
+        "label": "Check Risk Level",
+        "rules": [
+          {
+            "name": "High_Risk_Rule",
+            "label": "High Risk",
+            "connector": {
+              "targetReference": "Update_High_Risk"
+            },
+            "conditions": [
+              {
+                "operator": "EqualTo",
+                "rightValue": {
+                  "stringValue": "High"
+                },
+                "leftValueReference": "riskScore"
+              }
+            ],
+            "conditionLogic": "and"
+          }
+        ],
+        "locationX": 176,
+        "locationY": 311,
+        "defaultConnector": {
+          "targetReference": "Update_Low_Risk"
+        },
+        "defaultConnectorLabel": "Low Risk"
+      }
+    ],
+    "runInMode": "DefaultMode",
+    "variables": [
+      {
+        "name": "riskScore",
+        "isInput": false,
+        "dataType": "String",
+        "isOutput": false,
+        "isCollection": false
+      },
+      {
+        "name": "errorMessage",
+        "isInput": false,
+        "dataType": "String",
+        "isOutput": false,
+        "isCollection": false
+      }
+    ],
+    "apiVersion": 66,
+    "actionCalls": [
+      {
+        "name": "Call_Discount_Handler",
+        "label": "Calculate Risk Score",
+        "connector": {
+          "targetReference": "Check_Risk_Level"
+        },
+        "locationX": 176,
+        "locationY": 158,
+        "actionName": "DiscountApprovalHandler",
+        "actionType": "apex",
+        "faultConnector": {
+          "targetReference": "Handle_Apex_Error"
+        },
+        "inputParameters": [
+          {
+            "name": "opportunityId",
+            "value": {
+              "elementReference": "$Record.Id"
+            }
+          }
+        ],
+        "outputParameters": [
+          {
+            "name": "riskScore",
+            "assignToReference": "riskScore"
+          }
+        ]
+      },
+      {
+        "name": "Post_High_Risk_Chatter",
+        "label": "Post High Risk Notification",
+        "locationX": 50,
+        "locationY": 550,
+        "actionName": "chatterPost",
+        "actionType": "chatterPost",
+        "faultConnector": {
+          "targetReference": "Handle_Chatter_Error"
+        },
+        "inputParameters": [
+          {
+            "name": "text",
+            "value": {
+              "stringValue": "Discount Review Complete. Status: Pending Review"
+            }
+          },
+          {
+            "name": "subjectNameOrId",
+            "value": {
+              "elementReference": "$Record.Id"
+            }
+          },
+          {
+            "name": "mentions",
+            "value": {
+              "elementReference": "$Record.OwnerId"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Post_Low_Risk_Chatter",
+        "label": "Post Low Risk Notification",
+        "locationX": 302,
+        "locationY": 550,
+        "actionName": "chatterPost",
+        "actionType": "chatterPost",
+        "faultConnector": {
+          "targetReference": "Handle_Chatter_Error"
+        },
+        "inputParameters": [
+          {
+            "name": "text",
+            "value": {
+              "stringValue": "Discount Review Complete. Status: Approved"
+            }
+          },
+          {
+            "name": "subjectNameOrId",
+            "value": {
+              "elementReference": "$Record.Id"
+            }
+          },
+          {
+            "name": "mentions",
+            "value": {
+              "elementReference": "$Record.OwnerId"
+            }
+          }
+        ]
+      }
+    ],
+    "assignments": [
+      {
+        "name": "Handle_Apex_Error",
+        "label": "Handle Apex Error",
+        "locationX": 400,
+        "locationY": 200,
+        "assignmentItems": [
+          {
+            "value": {
+              "elementReference": "$Flow.FaultMessage"
+            },
+            "operator": "Assign",
+            "assignToReference": "errorMessage"
+          }
+        ]
+      },
+      {
+        "name": "Handle_Update_Error",
+        "label": "Handle Update Error",
+        "locationX": 500,
+        "locationY": 450,
+        "assignmentItems": [
+          {
+            "value": {
+              "elementReference": "$Flow.FaultMessage"
+            },
+            "operator": "Assign",
+            "assignToReference": "errorMessage"
+          }
+        ]
+      },
+      {
+        "name": "Handle_Chatter_Error",
+        "label": "Handle Chatter Error",
+        "locationX": 600,
+        "locationY": 550,
+        "assignmentItems": [
+          {
+            "value": {
+              "elementReference": "$Flow.FaultMessage"
+            },
+            "operator": "Assign",
+            "assignToReference": "errorMessage"
+          }
+        ]
+      }
+    ],
+    "description": "Automates discount approval process with risk scoring and notifications",
+    "processType": "AutoLaunchedFlow",
+    "recordUpdates": [
+      {
+        "name": "Update_High_Risk",
+        "label": "Update High Risk Opportunity",
+        "connector": {
+          "targetReference": "Post_High_Risk_Chatter"
+        },
+        "locationX": 50,
+        "locationY": 450,
+        "faultConnector": {
+          "targetReference": "Handle_Update_Error"
+        },
+        "inputReference": "$Record",
+        "inputAssignments": [
+          {
+            "field": "Required_Approver_Id__c",
+            "value": {
+              "elementReference": "$Record.OwnerId"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Update_Low_Risk",
+        "label": "Update Low Risk Opportunity",
+        "connector": {
+          "targetReference": "Post_Low_Risk_Chatter"
+        },
+        "locationX": 302,
+        "locationY": 450,
+        "faultConnector": {
+          "targetReference": "Handle_Update_Error"
+        },
+        "inputReference": "$Record",
+        "inputAssignments": [
+          {
+            "field": "Discount_Approved__c",
+            "value": {
+              "booleanValue": true
+            }
+          }
+        ]
+      }
+    ],
+    "interviewLabel": "Opportunity Discount Approval Automation {!$Flow.CurrentDateTime}"
+  }
+}

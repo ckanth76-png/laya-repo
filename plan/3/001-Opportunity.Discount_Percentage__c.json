@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": 6,
+  "order": 1,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "Opportunity.Discount_Percentage__c",
+  "objectName": "Opportunity",
+  "status": "pending",
+  "definition": {
+    "type": "Percent",
+    "label": "Discount Percentage",
+    "scale": 2,
+    "precision": 5,
+    "description": "Stores the percentage discount being requested on the deal",
+    "inlineHelpText": "Enter the percentage discount being requested on this deal (e.g., 15.50 for 15.5%)"
+  }
+}

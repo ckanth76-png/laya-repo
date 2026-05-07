@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <type>Text</type>
+    <label>Risk Score</label>
+    <length>50</length>
+    <description>Risk assessment result calculated by Apex (High Risk, Medium Risk, Low Risk)</description>
+    <metadataType>CustomField</metadataType>
+    <componentName>Opportunity.Risk_Score__c</componentName>
+</CustomField>
