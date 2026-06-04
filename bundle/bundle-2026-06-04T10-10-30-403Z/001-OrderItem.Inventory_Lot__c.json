@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": 302,
+  "order": 1,
+  "metadataType": "CustomField",
+  "operation": "create",
+  "componentName": "OrderItem.Inventory_Lot__c",
+  "objectName": "OrderItem",
+  "status": "deployed",
+  "definition": {
+    "type": "Lookup",
+    "label": "Inventory Lot",
+    "description": "Links each order line item to the specific inventory lot it is allocated from, enabling precise stock tracking and traceability",
+    "referenceTo": "Inventory_Lot__c",
+    "relationshipName": "OrderItems",
+    "relationshipLabel": "Order Items"
+  }
+}

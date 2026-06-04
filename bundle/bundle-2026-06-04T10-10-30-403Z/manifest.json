@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "bundleId": "bundle-2026-06-04T10-10-30-403Z",
+  "label": "Bundle: 3 component(s) across 1 plan(s)",
+  "description": null,
+  "createdAt": "2026-06-04T10:10:30.404Z",
+  "steps": [
+    {
+      "id": 302,
+      "planId": 34,
+      "planTitle": "Dynamic Multi-Warehouse Stock Selector Implementation",
+      "conversationId": 29,
+      "conversationTitle": "ABD-28: Dynamic Multi-Warehouse Stock Selector.",
+      "metadataType": "CustomField",
+      "operation": "create",
+      "componentName": "OrderItem.Inventory_Lot__c",
+      "objectName": "OrderItem",
+      "status": "deployed"
+    },
+    {
+      "id": 303,
+      "planId": 34,
+      "planTitle": "Dynamic Multi-Warehouse Stock Selector Implementation",
+      "conversationId": 29,
+      "conversationTitle": "ABD-28: Dynamic Multi-Warehouse Stock Selector.",
+      "metadataType": "ApexClass",
+      "operation": "create",
+      "componentName": "AdvancedProductController",
+      "objectName": null,
+      "status": "deployed"
+    },
+    {
+      "id": 304,
+      "planId": 34,
+      "planTitle": "Dynamic Multi-Warehouse Stock Selector Implementation",
+      "conversationId": 29,
+      "conversationTitle": "ABD-28: Dynamic Multi-Warehouse Stock Selector.",
+      "metadataType": "LightningComponentBundle",
+      "operation": "create",
+      "componentName": "advancedProductSelector",
+      "objectName": null,
+      "status": "deployed"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <type>Lookup</type>
+    <label>Inventory Lot</label>
+    <description>Links each order line item to the specific inventory lot it is allocated from, enabling precise stock tracking and traceability</description>
+    <referenceTo>Inventory_Lot__c</referenceTo>
+    <relationshipName>OrderItems</relationshipName>
+    <relationshipLabel>Order Items</relationshipLabel>
+</CustomField>
